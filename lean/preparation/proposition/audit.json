@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Diagonal pairs and reverse copies contribute zero in the double sum, giving one contribution per edge.",
+      "clause": "unit-complete-graph-and-hamiltonian",
+      "conclusion": "The objective in Lean preserves the sign and one-quarter normalization of each edge term after evaluating its word moments.",
+      "definitions": "The ordered index test selects each complete-graph edge once. The constant term and the three same-axis products give the singlet projector divided as stated in the manuscript.",
+      "dependencies": "Section Two defines the unit-weight complete graph. Equation 21 and its surrounding text give the singlet projector.",
+      "hypotheses": "Every unordered edge has weight one, and each local operator acts on its indicated qubit.",
+      "nonvacuity": "The allowed sizes start at three and therefore admit edges and a finite qubit Hamiltonian.",
+      "quantifiers": "For a given odd size, the Hamiltonian sums one term for every unordered pair of distinct vertices.",
+      "scope_and_credit": "This is the original authors’ complete-graph quantum Max Cut objective used in the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Size three gives a largest eigenvalue of one and one half. The even-order formula belongs to the preceding discussion.",
+      "clause": "odd-largest-eigenvalue",
+      "conclusion": "The frozen expression gives the true largest eigenvalue against which the relaxation is compared.",
+      "definitions": "The real expression multiplies the size plus three by the size minus one, then divides by eight.",
+      "dependencies": "The odd value is stated on printed page sixteen and used in Equation 100 and Theorem Four dot Five.",
+      "hypotheses": "Section Four, subsection C gives the expression for odd complete graphs with unit edge weights.",
+      "nonvacuity": "The literal Hamiltonian is finite dimensional and Hermitian, so a largest eigenvalue exists.",
+      "quantifiers": "The spectral expression is used for the same odd vertex count as the complete graph in the statement.",
+      "scope_and_credit": "The odd spectral value is an established ingredient credited to the source paper’s complete-graph analysis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word is included in every Gram matrix. Degree zero and the largest allowed word lengths are covered by weak degree inequalities.",
+      "clause": "complex-truncated-moments-and-positivity",
+      "conclusion": "The quadratic form tests exactly positive semidefiniteness of the matrix indexed by short words. Listing all short words recovers the full matrix test.",
+      "definitions": "A word is a list of vertex and axis pairs. One moment per word supplies consistent matrix entries, with conjugate transpose effected by reversal and complex conjugation.",
+      "dependencies": "Definition Three dot Ten and Equations 46 through 55 specify word consistency, Hermiticity, normalization and positivity over the complex field.",
+      "hypotheses": "The empty moment equals one, the moments are Hermitian under reversal, and the Gram quadratic form is nonnegative.",
+      "nonvacuity": "A normalized qubit state and the actual Pauli operators yield a complex Hermitian positive semidefinite Gram matrix satisfying these tests.",
+      "quantifiers": "Moments obey the reversal constraint on every word within twice the level. The Gram test ranges over finite lists of short words and all complex coefficient vectors.",
+      "scope_and_credit": "The matrix definition is Takahashi and coauthors’ complex hierarchy. Definition Three dot Eleven gives a distinct real variant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At level one, empty left and right contexts already impose all three quadratic relations. At higher levels all admissible contexts are included.",
+      "clause": "localized-pauli-relations",
+      "conclusion": "The three Lean predicates impose exactly the localized square, anticommutation and commutation equations on the common word moments.",
+      "definitions": "A square of a Hermitian letter reduces to the identity. Unequal axes at the same vertex anticommute. All axes at different vertices commute.",
+      "dependencies": "Definition Three dot Three, Equations 16 through 19, gives the operators and Definition Three dot Ten, Equation 54, gives localization.",
+      "hypotheses": "The same-vertex relation requires distinct axes and the intervertex relation requires distinct vertices. Each relation has degree two.",
+      "nonvacuity": "Tensor-product Pauli operators satisfy every displayed relation, so the local constraints admit concrete moment data.",
+      "quantifiers": "Each relation is imposed for every left and right word whose combined lengths plus two fit the truncation, with the stated ranges for vertex and axis indices.",
+      "scope_and_credit": "The presentation retains the original Pauli equations used to define the relaxation at each truncation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every objective word has length two and belongs to the truncation already at level one. None of the diagonal vertex pairs enter the objective.",
+      "clause": "relaxation-objective-and-supremum",
+      "conclusion": "The supremum of real objective values represents maximization of the Hamiltonian’s moment value, with the same signs, indices and factor of one quarter.",
+      "definitions": "The real objective sums the affine singlet expression over unordered pairs, using all three axis moments for each pair.",
+      "dependencies": "Equation 21 and Definition Three dot Ten, Equation 51, give the expression and the direction of optimization.",
+      "hypotheses": "For different vertices the paired letters commute. Combining commutation with conjugate reversal makes each corresponding two-letter moment real.",
+      "nonvacuity": "Physical moments supply a feasible point. The localized square identities give unit Gram diagonals, and Gram minors bound every truncated moment after splitting its word into two short words. The source maximization therefore agrees with the supremum over this closed bounded finite-dimensional feasible set.",
+      "quantifiers": "For each graph size and positive level the relaxation ranges over every feasible complex moment assignment.",
+      "scope_and_credit": "The paper’s complex NPA maximization is instantiated here using the complete-graph Hamiltonian.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive level one is included. Level zero is excluded by the set predicate and the Hamiltonian objective has degree two.",
+      "clause": "first-exact-positive-level",
+      "conclusion": "The witness is the first exact level itself, as required for the subsequent linear inequality.",
+      "definitions": "The least-element predicate picks the least positive natural level whose relaxation value equals the true largest eigenvalue.",
+      "dependencies": "The paragraph before Equation 101 defines the first exact level, and the source states finite convergence at the vertex count.",
+      "hypotheses": "The equality comparison uses the complex Pauli relaxation and the established largest eigenvalue for the same odd complete graph.",
+      "nonvacuity": "Printed page sixteen states exactness by the level equal to the vertex count, so the set of exact positive levels has a member and a least element.",
+      "quantifiers": "For each odd size in the conclusion, there exists a level which belongs to the equality set and is at most every other member of that set.",
+      "scope_and_credit": "This clause expresses the level defined by Takahashi and coauthors under their Pauli hierarchy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An odd threshold itself is included. The asymptotic claim permits any finite initial segment to precede the threshold.",
+      "clause": "uniform-asymptotic-lower-bound",
+      "conclusion": "The product of the same constant and the size is at most the least exact level, giving the paper’s asymptotic lower-bound direction.",
+      "definitions": "The natural size and level are cast to the real numbers for comparison with the product of the constant and vertex count.",
+      "dependencies": "Printed page seventeen after Equation 101 gives the conjecture. The preceding classical certificate gives the source’s upper bound.",
+      "hypotheses": "The threshold is at least three, and the graph size is odd and at least the threshold. Unit weights are built into the objective.",
+      "nonvacuity": "Odd natural numbers are unbounded, so any fixed natural threshold leaves infinitely many graph sizes in the conclusion.",
+      "quantifiers": "A positive real constant and a natural threshold are chosen before quantifying over every odd graph size at or above that threshold.",
+      "scope_and_credit": "The conjecture belongs to the six original authors. Their first-level projector theorem and the classical parity result have their own scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "72d7f67bb70c799422c2a0d0b4b5a9a4c01231428b52da80da903f7a69b58ba9",
+  "repository": "lean4human/L4H-20261211-195536-4D02-LinearPauliHierarchyLowerBoundForOddCompleteGraphs",
+  "reviewer_operation": "site-review-R9fNESe-ubeqJtlnKkmfzslaHl_VkoorVnXG_m13lJQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions preserve the unit-weight odd complete graphs, the singlet objective, the odd largest eigenvalue, every defining complex moment and localization constraint, the least positive exact level, and the uniform eventual linear lower bound. The comparison follows Definition Three dot Three, Equation 21, Definition Three dot Ten, and the paragraph after Equation 101. The asserted upper bound and the first-level projector theorem and the separate projector moment conjecture have their respective scopes.",
+  "source_digest": "4d0fa50c4234a19a3469e6acbb4ed49f2cd61b4d57f4b29f57673b872917aa30",
+  "target_id": "proposition"
+}

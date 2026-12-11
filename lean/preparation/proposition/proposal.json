@@ -1,0 +1,116 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each odd integer $n\\ge 3$, let $K_n$ be the complete graph on $n$ vertices with every edge of weight one. Its quantum Max Cut Hamiltonian is\n$$H_n=\\sum_{1\\le i<j\\le n}\\frac{I-X_iX_j-Y_iY_j-Z_iZ_j}{4},$$",
+      "id": "unit-complete-graph-and-hamiltonian",
+      "lean_fragment": "    let objective : (Word → ℂ) → ℝ := fun moment =>\n      Finset.univ.sum fun i : Fin n =>\n        Finset.univ.sum fun j : Fin n =>\n          if i < j then\n            (1 - (Finset.univ.sum fun a : Fin 3 =>\n              Complex.re (moment [(i, a), (j, a)]))) / 4\n          else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $X_i,Y_i,Z_i$ are the Pauli matrices acting on qubit $i$. Its maximum eigenvalue is $\\mu_{\\max}(H_n)=(n+3)(n-1)/8$. Let $\\ell_*(n)$ be the least positive integer $\\ell$ such that the complex Pauli relaxation value $\\operatorname{NPA}_{\\ell}(\\operatorname{Pauli}(H_n))$ equals $\\mu_{\\max}(H_n)$.",
+      "id": "odd-largest-eigenvalue",
+      "lean_fragment": "  let exactValue : ℕ → ℝ := fun n => ((n : ℝ) + 3) * ((n : ℝ) - 1) / 8",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each positive level $\\ell$, use the Hermitian letters $x_i,y_i,z_i$ for all $n$ vertices. Let $\\Gamma_\\ell$ consist of all words of length at most $\\ell$, including the empty word $1$. A feasible complex moment functional $L$ is defined on words of length at most $2\\ell$ and extended linearly to their span. It satisfies $L(1)=1$ and $L(w^*)=\\overline{L(w)}$, where $w^*$ reverses the letters of $w$. The moment matrix $(L(u^*v))_{u,v\\in\\Gamma_\\ell}$ is positive semidefinite. For each relation $r=0$ below, require $L(urv)=0$ for all words $u,v$ with $|u|+2+|v|\\le 2\\ell$.",
+      "id": "complex-truncated-moments-and-positivity",
+      "lean_fragment": "    let Letter := Fin n × Fin 3\n    let Word := List Letter\n    let feasible : (Word → ℂ) → Prop := fun moment =>\n      moment [] = 1 ∧\n      (∀ w : Word, w.length ≤ 2 * level →\n        moment w.reverse = star (moment w)) ∧\n      (∀ (size : ℕ) (words : Fin size → Word),\n        (∀ i, (words i).length ≤ level) → ∀ coefficients : Fin size → ℂ,\n          0 ≤ Complex.re (Finset.univ.sum fun i : Fin size =>\n            Finset.univ.sum fun j : Fin size =>\n              star (coefficients i) * moment ((words i).reverse ++ words j) *\n                coefficients j)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each positive level $\\ell$, use the Hermitian letters $x_i,y_i,z_i$ for all $n$ vertices. Let $\\Gamma_\\ell$ consist of all words of length at most $\\ell$, including the empty word $1$. A feasible complex moment functional $L$ is defined on words of length at most $2\\ell$ and extended linearly to their span. It satisfies $L(1)=1$ and $L(w^*)=\\overline{L(w)}$, where $w^*$ reverses the letters of $w$. The moment matrix $(L(u^*v))_{u,v\\in\\Gamma_\\ell}$ is positive semidefinite. For each relation $r=0$ below, require $L(urv)=0$ for all words $u,v$ with $|u|+2+|v|\\le 2\\ell$.\n$$a_i^2-1=0,\\qquad a_i b_i+b_i a_i=0\\quad(a\\ne b),\\qquad a_i b_j-b_j a_i=0\\quad(i\\ne j),\\qquad a,b\\in\\{x,y,z\\}.$$",
+      "id": "localized-pauli-relations",
+      "lean_fragment": "      (∀ (leftWord rightWord : Word), leftWord.length + 2 + rightWord.length ≤ 2 * level →\n        ∀ a : Letter,\n          moment (leftWord ++ [a, a] ++ rightWord) = moment (leftWord ++ rightWord)) ∧\n      (∀ (leftWord rightWord : Word), leftWord.length + 2 + rightWord.length ≤ 2 * level →\n        ∀ (i : Fin n) (a b : Fin 3), a ≠ b →\n          moment (leftWord ++ [(i, a), (i, b)] ++ rightWord) +\n            moment (leftWord ++ [(i, b), (i, a)] ++ rightWord) = 0) ∧\n      (∀ (leftWord rightWord : Word), leftWord.length + 2 + rightWord.length ≤ 2 * level →\n        ∀ (i j : Fin n) (a b : Fin 3), i ≠ j →\n          moment (leftWord ++ [(i, a), (j, b)] ++ rightWord) =\n            moment (leftWord ++ [(j, b), (i, a)] ++ rightWord))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $i,j$ range over all vertices. The relaxation value is the supremum of the feasible real objective values\n$$\\sum_{1\\le i<j\\le n}\\frac{1-\\operatorname{Re}L(x_ix_j)-\\operatorname{Re}L(y_iy_j)-\\operatorname{Re}L(z_iz_j)}{4}.$$",
+      "id": "relaxation-objective-and-supremum",
+      "lean_fragment": "    let objective : (Word → ℂ) → ℝ := fun moment =>\n      Finset.univ.sum fun i : Fin n =>\n        Finset.univ.sum fun j : Fin n =>\n          if i < j then\n            (1 - (Finset.univ.sum fun a : Fin 3 =>\n              Complex.re (moment [(i, a), (j, a)]))) / 4\n          else 0\n    sSup { value : ℝ | ∃ moment : Word → ℂ, feasible moment ∧ objective moment = value }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $X_i,Y_i,Z_i$ are the Pauli matrices acting on qubit $i$. Its maximum eigenvalue is $\\mu_{\\max}(H_n)=(n+3)(n-1)/8$. Let $\\ell_*(n)$ be the least positive integer $\\ell$ such that the complex Pauli relaxation value $\\operatorname{NPA}_{\\ell}(\\operatorname{Pauli}(H_n))$ equals $\\mu_{\\max}(H_n)$.",
+      "id": "first-exact-positive-level",
+      "lean_fragment": "      ∃ level : ℕ,\n        IsLeast { k : ℕ | 1 ≤ k ∧ relaxationValue n k = exactValue n } level ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that there are a real constant $c>0$ and an integer $N\\ge 3$ such that, for every odd integer $n\\ge N$, one has $\\ell_*(n)\\ge cn$.",
+      "id": "uniform-asymptotic-lower-bound",
+      "lean_fragment": "  ∃ c : ℝ, 0 < c ∧ ∃ threshold : ℕ, 3 ≤ threshold ∧\n    ∀ n : ℕ, threshold ≤ n → Odd n →\n      ∃ level : ℕ,\n        IsLeast { k : ℕ | 1 ≤ k ∧ relaxationValue n k = exactValue n } level ∧\n          c * (n : ℝ) ≤ (level : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-731a712b17d693df4f42eb07165d258c01856ec7",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a uniform positive linear lower bound on the least positive level at which the relaxation attains the largest eigenvalue, for all sufficiently large odd complete graphs with unit edge weights.",
+      "credit": "Jun Takahashi, Chaithanya Rayudu, Cunlu Zhou, Robbie King, Kevin Thompson, and Ojas Parekh state the quantum conjecture in the cited third preprint version. Work by Grigoriev, Laurent, and Kunisky and Moore supplies the classical parity context used for the upper bound.",
+      "motivation": "The paper gives a linear upper bound on the first exact complex Pauli level for odd complete graphs. A linear lower bound would determine the order of growth of that level.",
+      "statement": "For each odd integer $n\\ge 3$, let $K_n$ be the complete graph on $n$ vertices with every edge of weight one. Its quantum Max Cut Hamiltonian is\n$$H_n=\\sum_{1\\le i<j\\le n}\\frac{I-X_iX_j-Y_iY_j-Z_iZ_j}{4},$$\nwhere $X_i,Y_i,Z_i$ are the Pauli matrices acting on qubit $i$. Its maximum eigenvalue is $\\mu_{\\max}(H_n)=(n+3)(n-1)/8$. Let $\\ell_*(n)$ be the least positive integer $\\ell$ such that the complex Pauli relaxation value $\\operatorname{NPA}_{\\ell}(\\operatorname{Pauli}(H_n))$ equals $\\mu_{\\max}(H_n)$.\n\nProve that there are a real constant $c>0$ and an integer $N\\ge 3$ such that, for every odd integer $n\\ge N$, one has $\\ell_*(n)\\ge cn$.",
+      "title": "A linear lower bound for the Pauli hierarchy on odd complete graphs"
+    },
+    "zh": {
+      "contribution": "本命题要求给出一个统一的正线性下界，使每个充分大的奇数阶单位边权完全图达到最大特征值所需的最小正整数松弛层数都满足该下界。",
+      "credit": "这条量子猜想出自所引预印本第三版，作者为 Jun Takahashi、Chaithanya Rayudu、Cunlu Zhou、Robbie King、Kevin Thompson 和 Ojas Parekh。论文用以导出上界的经典奇偶性成果来自 Grigoriev、Laurent 及 Kunisky 与 Moore。",
+      "motivation": "论文给出了奇数阶完全图的复数泡利松弛首次精确层数的线性上界。建立线性下界即可确定该层数的增长阶。",
+      "statement": "对每个奇整数 $n\\ge 3$，令 $K_n$ 为每条边的权重均为一的 $n$ 顶点完全图。其量子最大割哈密顿量为\n$$H_n=\\sum_{1\\le i<j\\le n}\\frac{I-X_iX_j-Y_iY_j-Z_iZ_j}{4},$$\n其中 $X_i,Y_i,Z_i$ 是作用在第 $i$ 个量子比特上的泡利矩阵。该哈密顿量的最大特征值为 $\\mu_{\\max}(H_n)=(n+3)(n-1)/8$。令 $\\ell_*(n)$ 为使复数泡利松弛值 $\\operatorname{NPA}_{\\ell}(\\operatorname{Pauli}(H_n))$ 等于 $\\mu_{\\max}(H_n)$ 的最小正整数 $\\ell$。\n\n证明存在实常数 $c>0$ 和整数 $N\\ge 3$，使得对每个奇整数 $n\\ge N$ 都有 $\\ell_*(n)\\ge cn$。",
+      "title": "奇数阶完全图的泡利层级线性下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-195536-4D02-LinearPauliHierarchyLowerBoundForOddCompleteGraphs",
+  "review_scope": {
+    "boundary_cases": "The inequality includes the threshold when it is odd. Even graph orders, size one, and relaxation level zero are outside the proposition. Three is the smallest graph order allowed in the definitions.",
+    "correspondence": {
+      "conclusion": "There is one positive real constant and one threshold of at least three that work for every odd size at or above the threshold. The first level with equality to the true largest eigenvalue is at least the constant times the size.",
+      "correspondence": "Finite vertex and axis types encode the letters. List reversal gives the involution on words. The complex Gram form and truncated word identities encode the moment relaxation. A real supremum gives the relaxation value and the least-element predicate selects its first exact positive level.",
+      "definitions": "Definition Three dot Three supplies Hermitian letters and their three types of algebraic relations. Definition Three dot Ten supplies complex truncated moments, normalization, moment consistency, positivity, and the degree bound on localized relations.",
+      "hypotheses": "The graph is complete, all its edge weights are one, and its vertex count is odd and at least three. Levels are positive integers and the feasible moment data are complex.",
+      "reviewer": "site-review-R9fNESe-ubeqJtlnKkmfzslaHl_VkoorVnXG_m13lJQ",
+      "scope": "The source conjecture concerns eventual growth of the standard complex Pauli hierarchy. The classical parity certificate supplies an upper bound. Theorem Four dot Five concerns the first projector level, and Equation 108 concerns higher projector moments.",
+      "source_statement": "In the third preprint version, the paragraph immediately after Equation 101 conjectures a linear lower bound for the first exact Pauli level on odd complete graphs. Section Four, subsection C fixes the graph and the exact value."
+    },
+    "dependencies": "The target imports Mathlib and defines its objective and feasible moments locally. Its mathematical interpretation uses the singlet Hamiltonian and odd spectral value from the paper and the complex NPA definition in the cited pages.",
+    "domains": "Vertex counts, thresholds, and levels are natural numbers with the stated lower bounds. The constant and objective values are real. Word moments and Gram test coefficients are complex.",
+    "nonvacuity": "Actual Pauli operators and a normalized qubit state give feasible moments. At every positive level the two-letter objective moments are bounded by the unit diagonal Gram entries. The paper states finite exactness by the vertex count, and there are arbitrarily large odd counts.",
+    "preparer": "site-publication-731a712b17d693df4f42eb07165d258c01856ec7",
+    "reviewer": "site-review-R9fNESe-ubeqJtlnKkmfzslaHl_VkoorVnXG_m13lJQ",
+    "source_sha256": "4d0fa50c4234a19a3469e6acbb4ed49f2cd61b4d57f4b29f57673b872917aa30",
+    "target_digest": "6698106dabf12993150155a60b415dc6999e69340e0bf0736367ef14d7265e30"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jun Takahashi",
+      "Chaithanya Rayudu",
+      "Cunlu Zhou",
+      "Robbie King",
+      "Kevin Thompson",
+      "Ojas Parekh"
+    ],
+    "locator": "Section Four, subsection C, printed pages sixteen and seventeen, in the discussion following Equation one hundred and one, immediately before Theorem Four dot Five.",
+    "path": "README.md",
+    "prior_credit": "The authors propose the linear lower bound and derive a linear upper bound from a classical parity certificate. Their discussion cites Grigoriev, Laurent, and Kunisky and Moore for the classical parity problem.",
+    "revision": "731a712b17d693df4f42eb07165d258c01856ec7",
+    "sha256": "4d0fa50c4234a19a3469e6acbb4ed49f2cd61b4d57f4b29f57673b872917aa30"
+  },
+  "source_digest": "4d0fa50c4234a19a3469e6acbb4ed49f2cd61b4d57f4b29f57673b872917aa30",
+  "sources": {
+    "README.md": {
+      "sha256": "4d0fa50c4234a19a3469e6acbb4ed49f2cd61b4d57f4b29f57673b872917aa30"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let relaxationValue : ℕ → ℕ → ℝ := fun n level =>\n    let Letter := Fin n × Fin 3\n    let Word := List Letter\n    let feasible : (Word → ℂ) → Prop := fun moment =>\n      moment [] = 1 ∧\n      (∀ w : Word, w.length ≤ 2 * level →\n        moment w.reverse = star (moment w)) ∧\n      (∀ (size : ℕ) (words : Fin size → Word),\n        (∀ i, (words i).length ≤ level) → ∀ coefficients : Fin size → ℂ,\n          0 ≤ Complex.re (Finset.univ.sum fun i : Fin size =>\n            Finset.univ.sum fun j : Fin size =>\n              star (coefficients i) * moment ((words i).reverse ++ words j) *\n                coefficients j)) ∧\n      (∀ (leftWord rightWord : Word), leftWord.length + 2 + rightWord.length ≤ 2 * level →\n        ∀ a : Letter,\n          moment (leftWord ++ [a, a] ++ rightWord) = moment (leftWord ++ rightWord)) ∧\n      (∀ (leftWord rightWord : Word), leftWord.length + 2 + rightWord.length ≤ 2 * level →\n        ∀ (i : Fin n) (a b : Fin 3), a ≠ b →\n          moment (leftWord ++ [(i, a), (i, b)] ++ rightWord) +\n            moment (leftWord ++ [(i, b), (i, a)] ++ rightWord) = 0) ∧\n      (∀ (leftWord rightWord : Word), leftWord.length + 2 + rightWord.length ≤ 2 * level →\n        ∀ (i j : Fin n) (a b : Fin 3), i ≠ j →\n          moment (leftWord ++ [(i, a), (j, b)] ++ rightWord) =\n            moment (leftWord ++ [(j, b), (i, a)] ++ rightWord))\n    let objective : (Word → ℂ) → ℝ := fun moment =>\n      Finset.univ.sum fun i : Fin n =>\n        Finset.univ.sum fun j : Fin n =>\n          if i < j then\n            (1 - (Finset.univ.sum fun a : Fin 3 =>\n              Complex.re (moment [(i, a), (j, a)]))) / 4\n          else 0\n    sSup { value : ℝ | ∃ moment : Word → ℂ, feasible moment ∧ objective moment = value }\n  let exactValue : ℕ → ℝ := fun n => ((n : ℝ) + 3) * ((n : ℝ) - 1) / 8\n  ∃ c : ℝ, 0 < c ∧ ∃ threshold : ℕ, 3 ≤ threshold ∧\n    ∀ n : ℕ, threshold ≤ n → Odd n →\n      ∃ level : ℕ,\n        IsLeast { k : ℕ | 1 ≤ k ∧ relaxationValue n k = exactValue n } level ∧\n          c * (n : ℝ) ≤ (level : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "6698106dabf12993150155a60b415dc6999e69340e0bf0736367ef14d7265e30"
+  },
+  "target_id": "proposition"
+}
