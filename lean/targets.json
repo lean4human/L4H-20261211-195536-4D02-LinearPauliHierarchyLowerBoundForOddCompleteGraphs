@@ -24,6 +24,30 @@
           "value": "论文已给出线性上界。建立这一线性下界即可确定奇数阶完全图的泡利层级首次达到精确值所需层数的增长阶。"
         }
       },
+      "review": {
+        "boundary_cases": "The inequality includes the threshold when it is odd. Even graph orders, size one, and relaxation level zero are outside the proposition. Three is the smallest graph order allowed in the definitions.",
+        "correspondence": {
+          "conclusion": "There is one positive real constant and one threshold of at least three that work for every odd size at or above the threshold. The first level with equality to the true largest eigenvalue is at least the constant times the size.",
+          "correspondence": "Finite vertex and axis types encode the letters. List reversal gives the involution on words. The complex Gram form and truncated word identities encode the moment relaxation. A real supremum gives the relaxation value and the least-element predicate selects its first exact positive level.",
+          "definitions": "Definition Three dot Three supplies Hermitian letters and their three types of algebraic relations. Definition Three dot Ten supplies complex truncated moments, normalization, moment consistency, positivity, and the degree bound on localized relations.",
+          "hypotheses": "The graph is complete, all its edge weights are one, and its vertex count is odd and at least three. Levels are positive integers and the feasible moment data are complex.",
+          "reviewer": "site-review-R9fNESe-ubeqJtlnKkmfzslaHl_VkoorVnXG_m13lJQ",
+          "scope": "The source conjecture concerns eventual growth of the standard complex Pauli hierarchy. The classical parity certificate supplies an upper bound. Theorem Four dot Five concerns the first projector level, and Equation 108 concerns higher projector moments.",
+          "source_statement": "In the third preprint version, the paragraph immediately after Equation 101 conjectures a linear lower bound for the first exact Pauli level on odd complete graphs. Section Four, subsection C fixes the graph and the exact value."
+        },
+        "dependencies": "The target imports Mathlib and defines its objective and feasible moments locally. Its mathematical interpretation uses the singlet Hamiltonian and odd spectral value from the paper and the complex NPA definition in the cited pages.",
+        "domains": "Vertex counts, thresholds, and levels are natural numbers with the stated lower bounds. The constant and objective values are real. Word moments and Gram test coefficients are complex.",
+        "evidence": {
+          "audit_sha256": "530bd9f4ba3b22ecfb116dae078de3d611874ac6a3389c9ae533c0900cc19b4b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "72d7f67bb70c799422c2a0d0b4b5a9a4c01231428b52da80da903f7a69b58ba9"
+        },
+        "nonvacuity": "Actual Pauli operators and a normalized qubit state give feasible moments. At every positive level the two-letter objective moments are bounded by the unit diagonal Gram entries. The paper states finite exactness by the vertex count, and there are arbitrarily large odd counts.",
+        "preparer": "site-publication-731a712b17d693df4f42eb07165d258c01856ec7",
+        "reviewer": "site-review-R9fNESe-ubeqJtlnKkmfzslaHl_VkoorVnXG_m13lJQ",
+        "source_sha256": "4d0fa50c4234a19a3469e6acbb4ed49f2cd61b4d57f4b29f57673b872917aa30",
+        "target_digest": "6698106dabf12993150155a60b415dc6999e69340e0bf0736367ef14d7265e30"
+      },
       "source": {
         "authors": [
           "Jun Takahashi",
@@ -39,7 +63,7 @@
         "revision": "731a712b17d693df4f42eb07165d258c01856ec7",
         "sha256": "4d0fa50c4234a19a3469e6acbb4ed49f2cd61b4d57f4b29f57673b872917aa30"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6698106dabf12993150155a60b415dc6999e69340e0bf0736367ef14d7265e30"
     }
   }
