@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-195536-4D02-LinearPauliHierarchyLowerBoundForOddCompleteGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each odd integer $n\\ge 3$, let $K_n$ be the complete graph on $n$ vertices with every edge of weight one. Its quantum Max Cut Hamiltonian is\n$$H_n=\\sum_{1\\le i<j\\le n}\\frac{I-X_iX_j-Y_iY_j-Z_iZ_j}{4},$$\nwhere $X_i,Y_i,Z_i$ are the Pauli matrices acting on qubit $i$. Its maximum eigenvalue is $\\mu_{\\max}(H_n)=(n+3)(n-1)/8$. Let $\\ell_*(n)$ be the least positive integer $\\ell$ such that the complex Pauli relaxation value $\\operatorname{NPA}_{\\ell}(\\operatorname{Pauli}(H_n))$ equals $\\mu_{\\max}(H_n)$.\n\nProve that there are a real constant $c>0$ and an integer $N\\ge 3$ such that, for every odd integer $n\\ge N$, one has $\\ell_*(n)\\ge cn$.",
+          "title": "A linear lower bound for the Pauli hierarchy on odd complete graphs",
+          "value": "The lower bound would determine the order of growth of the first exact level of the Pauli hierarchy on odd complete graphs, because the paper already gives a linear upper bound."
+        },
+        "zh": {
+          "statement": "对每个奇整数 $n\\ge 3$，令 $K_n$ 为每条边的权重均为一的 $n$ 顶点完全图。其量子最大割哈密顿量为\n$$H_n=\\sum_{1\\le i<j\\le n}\\frac{I-X_iX_j-Y_iY_j-Z_iZ_j}{4},$$\n其中 $X_i,Y_i,Z_i$ 是作用在第 $i$ 个量子比特上的泡利矩阵。该哈密顿量的最大特征值为 $\\mu_{\\max}(H_n)=(n+3)(n-1)/8$。令 $\\ell_*(n)$ 为使复数泡利松弛值 $\\operatorname{NPA}_{\\ell}(\\operatorname{Pauli}(H_n))$ 等于 $\\mu_{\\max}(H_n)$ 的最小正整数 $\\ell$。\n\n证明存在实常数 $c>0$ 和整数 $N\\ge 3$，使得对每个奇整数 $n\\ge N$ 都有 $\\ell_*(n)\\ge cn$。",
+          "title": "奇数阶完全图的泡利层级线性下界",
+          "value": "论文已给出线性上界。建立这一线性下界即可确定奇数阶完全图的泡利层级首次达到精确值所需层数的增长阶。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jun Takahashi",
+          "Chaithanya Rayudu",
+          "Cunlu Zhou",
+          "Robbie King",
+          "Kevin Thompson",
+          "Ojas Parekh"
+        ],
+        "locator": "Section Four, subsection C, printed pages sixteen and seventeen, in the discussion following Equation one hundred and one, immediately before Theorem Four dot Five.",
+        "path": "README.md",
+        "prior_credit": "The authors propose the linear lower bound and derive a linear upper bound from a classical parity certificate. Their discussion cites Grigoriev, Laurent, and Kunisky and Moore for the classical parity problem.",
+        "revision": "731a712b17d693df4f42eb07165d258c01856ec7",
+        "sha256": "4d0fa50c4234a19a3469e6acbb4ed49f2cd61b4d57f4b29f57673b872917aa30"
+      },
+      "state": "preparing",
+      "target_digest": "6698106dabf12993150155a60b415dc6999e69340e0bf0736367ef14d7265e30"
+    }
+  }
 }
